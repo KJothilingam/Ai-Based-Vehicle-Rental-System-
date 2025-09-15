@@ -31,6 +31,11 @@
             <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
           </svg>
         </button>
+        <button class="close-btn" (click)="toggle()" title="Close chat">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -83,7 +88,7 @@
       </div>
     </div>
 
-    <!-- Simple Quick Actions -->
+    <!-- Enhanced Quick Actions -->
     <div class="quick-actions" *ngIf="messages().length <= 1">
       <div class="actions-header">
         <h4>🚀 Quick Actions</h4>
@@ -102,6 +107,24 @@
         <button class="action-btn rental-btn" (click)="handleQuickAction('view_history', '/history')" [disabled]="isLoading()">
           📚 Rental History
         </button>
+      </div>
+      
+      <div class="filter-actions">
+        <h5>🔍 Smart Filters</h5>
+        <div class="filter-buttons">
+          <button class="filter-btn" (click)="handleFilterClick('Show me bikes under ₹2000')" [disabled]="isLoading()">
+            🏍️ Bikes under ₹2000
+          </button>
+          <button class="filter-btn" (click)="handleFilterClick('Find cars under ₹3000')" [disabled]="isLoading()">
+            🚗 Cars under ₹3000
+          </button>
+          <button class="filter-btn" (click)="handleFilterClick('Show available Honda vehicles')" [disabled]="isLoading()">
+            🏍️ Honda Vehicles
+          </button>
+          <button class="filter-btn" (click)="handleFilterClick('Recommend vehicles for weekend trip')" [disabled]="isLoading()">
+            ✨ Weekend Trip
+          </button>
+        </div>
       </div>
     </div>
 

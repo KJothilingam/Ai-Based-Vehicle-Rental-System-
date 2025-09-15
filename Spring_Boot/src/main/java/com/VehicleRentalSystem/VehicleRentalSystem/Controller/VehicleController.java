@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/vehicles")
@@ -99,6 +100,81 @@ public class VehicleController {
     public ResponseEntity<String> serviceVehicle(@PathVariable Long vehicleId) {
         String response = vehicleService.serviceVehicle(vehicleId);
         return ResponseEntity.ok(response);
+    }
+
+    // Enhanced filtering endpoints for AI chatbot
+    @PostMapping("/filter")
+    public ResponseEntity<List<Vehicle>> filterVehicles(@RequestBody Map<String, Object> filters) {
+        try {
+            List<Vehicle> filteredVehicles = vehicleService.filterVehicles(filters);
+            return ResponseEntity.ok(filteredVehicles);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @GetMapping("/search-text")
+    public ResponseEntity<List<Vehicle>> searchVehiclesByText(@RequestParam String q) {
+        try {
+            List<Vehicle> searchResults = vehicleService.searchVehiclesByText(q);
+            return ResponseEntity.ok(searchResults);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @PostMapping("/recommendations/{userId}")
+    public ResponseEntity<List<Vehicle>> getVehicleRecommendations(
+            @PathVariable Long userId, 
+            @RequestBody(required = false) Map<String, Object> preferences) {
+        try {
+            List<Vehicle> recommendations = vehicleService.getRecommendations(userId, preferences);
+            return ResponseEntity.ok(recommendations);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @GetMapping("/available")
+    public ResponseEntity<List<Vehicle>> getAvailableVehicles() {
+        try {
+            List<Vehicle> availableVehicles = vehicleService.getAvailableVehicles();
+            return ResponseEntity.ok(availableVehicles);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @GetMapping("/by-type/{type}")
+    public ResponseEntity<List<Vehicle>> getVehiclesByType(@PathVariable String type) {
+        try {
+            List<Vehicle> vehicles = vehicleService.getVehiclesByType(type);
+            return ResponseEntity.ok(vehicles);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @GetMapping("/by-brand/{brand}")
+    public ResponseEntity<List<Vehicle>> getVehiclesByBrand(@PathVariable String brand) {
+        try {
+            List<Vehicle> vehicles = vehicleService.getVehiclesByBrand(brand);
+            return ResponseEntity.ok(vehicles);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }
+
+    @GetMapping("/by-price-range")
+    public ResponseEntity<List<Vehicle>> getVehiclesByPriceRange(
+            @RequestParam double minPrice, 
+            @RequestParam double maxPrice) {
+        try {
+            List<Vehicle> vehicles = vehicleService.getVehiclesByPriceRange(minPrice, maxPrice);
+            return ResponseEntity.ok(vehicles);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
     }
 
 }

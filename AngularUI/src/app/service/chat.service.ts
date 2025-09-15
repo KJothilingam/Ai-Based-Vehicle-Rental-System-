@@ -28,10 +28,20 @@ export interface ChatResponseBody {
 }
 
 export interface ChatAction {
-  type: 'navigate' | 'show_info' | 'perform_action';
+  type: 'navigate' | 'show_info' | 'perform_action' | 'filter' | 'search';
   target: string;
   label: string;
   description?: string;
+  parameters?: any;
+}
+
+export interface FilterOptions {
+  type?: 'BIKE' | 'CAR';
+  budget?: { min: number; max: number };
+  brand?: string;
+  availability?: boolean;
+  priceRange?: { min: number; max: number };
+  features?: string[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -113,6 +123,123 @@ export class ChatService {
   // Helper method to get user's cart
   getUserCart(): Observable<any> {
     return this.http.get('http://localhost:8080/cart/user-cart');
+  }
+
+  // Enhanced filtering and navigation methods
+  filterVehicles(filters: FilterOptions): Observable<any> {
+    return this.http.post('http://localhost:8080/vehicles/filter', filters);
+  }
+
+  searchVehicles(query: string): Observable<any> {
+    return this.http.get(`http://localhost:8080/vehicles/search-text?q=${encodeURIComponent(query)}`);
+  }
+
+  getVehicleRecommendations(userId: number, preferences?: any): Observable<any> {
+    return this.http.post(`http://localhost:8080/vehicles/recommendations/${userId}`, preferences);
+  }
+
+  // Smart navigation helper
+  navigateToPage(page: string, params?: any): void {
+    const routeMap: { [key: string]: string } = {
+      'vehicle list': '/vehiclelist',
+      'vehicles': '/vehiclelist',
+      'browse vehicles': '/vehiclelist',
+      'cart': '/cart',
+      'shopping cart': '/cart',
+      'orders': '/orders',
+      'my orders': '/orders',
+      'rental history': '/history',
+      'history': '/history',
+      'profile': '/profile',
+      'user profile': '/profile',
+      'gallery': '/usergallery',
+      'vehicle gallery': '/usergallery',
+      'admin': '/admin',
+      'admin dashboard': '/admin',
+      'add vehicle': '/addVehicle',
+      'rental management': '/rental',
+      'user management': '/renters',
+      'home': '/home',
+      'about': '/about'
+    };
+
+    const route = routeMap[page.toLowerCase()];
+    if (route) {
+      window.location.href = route;
+    }
+  }
+
+  // Parse user intent for filtering
+  parseFilterIntent(message: string): FilterOptions {
+    const filters: FilterOptions = {};
+    const lowerMessage = message.toLowerCase();
+
+    // Parse vehicle type
+    if (lowerMessage.includes('bike') || lowerMessage.includes('motorcycle')) {
+      filters.type = 'BIKE';
+    } else if (lowerMessage.includes('car') || lowerMessage.includes('automobile')) {
+      filters.type = 'CAR';
+    }
+
+    // Parse budget
+    const budgetMatch = lowerMessage.match(/(\d+)\s*-\s*(\d+)|under\s*(\d+)|below\s*(\d+)|upto\s*(\d+)|max\s*(\d+)/);
+    if (budgetMatch) {
+      if (budgetMatch[1] && budgetMatch[2]) {
+        filters.budget = { min: parseInt(budgetMatch[1]), max: parseInt(budgetMatch[2]) };
+      } else {
+        const maxBudget = parseInt(budgetMatch[3] || budgetMatch[4] || budgetMatch[5] || budgetMatch[6]);
+        filters.budget = { min: 0, max: maxBudget };
+      }
+    }
+
+    // Parse brand
+    const brands = ['honda', 'toyota', 'suzuki', 'yamaha', 'bajaj', 'tvs', 'hero', 'royal enfield', 'ktm', 'ducati'];
+    for (const brand of brands) {
+      if (lowerMessage.includes(brand)) {
+        filters.brand = brand;
+        break;
+      }
+    }
+
+    // Parse availability
+    if (lowerMessage.includes('available') || lowerMessage.includes('in stock')) {
+      filters.availability = true;
+    }
+
+    return filters;
+  }
+
+  // Generate smart suggestions based on context
+  generateSmartSuggestions(context: ChatContext): string[] {
+    const suggestions: string[] = [];
+    
+    if (context.userRole === 'RENTER') {
+      suggestions.push(
+        'Show me available bikes under ₹2000',
+        'Find cars for family trip',
+        'What vehicles are in my cart?',
+        'Show my rental history',
+        'Recommend vehicles for weekend trip'
+      );
+    } else if (context.userRole === 'ADMIN') {
+      suggestions.push(
+        'Show all pending rentals',
+        'Add new vehicle to inventory',
+        'View user management',
+        'Check vehicle maintenance schedule',
+        'Generate rental reports'
+      );
+    } else {
+      suggestions.push(
+        'Browse available vehicles',
+        'Show me bike options',
+        'Find cars under ₹3000',
+        'How to register?',
+        'What are your rental policies?'
+      );
+    }
+
+    return suggestions;
   }
 }
 

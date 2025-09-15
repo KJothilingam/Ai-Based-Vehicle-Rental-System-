@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
+import java.util.stream.Collectors;
 @Service
 public class VehicleService {
 
@@ -140,6 +142,105 @@ public class VehicleService {
         else {
             return repository.findAll(sort);
         }
+    }
+
+    // Enhanced filtering methods for AI chatbot
+    public List<Vehicle> filterVehicles(Map<String, Object> filters) {
+        List<Vehicle> allVehicles = repository.findAll();
+        
+        return allVehicles.stream()
+            .filter(vehicle -> {
+                // Filter by type
+                if (filters.containsKey("type")) {
+                    String type = (String) filters.get("type");
+                    if (!vehicle.getType().equalsIgnoreCase(type)) {
+                        return false;
+                    }
+                }
+                
+                // Filter by brand
+                if (filters.containsKey("brand")) {
+                    String brand = (String) filters.get("brand");
+                    if (!vehicle.getName().toLowerCase().contains(brand.toLowerCase())) {
+                        return false;
+                    }
+                }
+                
+                // Filter by availability
+                if (filters.containsKey("availability")) {
+                    Boolean availability = (Boolean) filters.get("availability");
+                    if (availability && !vehicle.getAvailable()) {
+                        return false;
+                    }
+                }
+                
+                // Filter by budget/price range
+                if (filters.containsKey("budget")) {
+                    Map<String, Object> budget = (Map<String, Object>) filters.get("budget");
+                    double minPrice = ((Number) budget.get("min")).doubleValue();
+                    double maxPrice = ((Number) budget.get("max")).doubleValue();
+                    if (vehicle.getRentalPrice() < minPrice || vehicle.getRentalPrice() > maxPrice) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            })
+            .collect(Collectors.toList());
+    }
+
+    public List<Vehicle> searchVehiclesByText(String query) {
+        List<Vehicle> allVehicles = repository.findAll();
+        String lowerQuery = query.toLowerCase();
+        
+        return allVehicles.stream()
+            .filter(vehicle -> 
+                vehicle.getName().toLowerCase().contains(lowerQuery) ||
+                vehicle.getType().toLowerCase().contains(lowerQuery) ||
+                vehicle.getNumberPlate().toLowerCase().contains(lowerQuery)
+            )
+            .collect(Collectors.toList());
+    }
+
+    public List<Vehicle> getRecommendations(Long userId, Map<String, Object> preferences) {
+        // Simple recommendation logic - can be enhanced with ML
+        List<Vehicle> allVehicles = repository.findAll();
+        
+        // Filter by preferences if provided
+        if (preferences != null && !preferences.isEmpty()) {
+            return filterVehicles(preferences);
+        }
+        
+        // Default: return available vehicles sorted by price (low to high)
+        return allVehicles.stream()
+            .filter(vehicle -> vehicle.getAvailable())
+            .sorted((v1, v2) -> Double.compare(v1.getRentalPrice(), v2.getRentalPrice()))
+            .limit(5)
+            .collect(Collectors.toList());
+    }
+
+    public List<Vehicle> getAvailableVehicles() {
+        return repository.findAll().stream()
+            .filter(vehicle -> vehicle.getAvailable())
+            .collect(Collectors.toList());
+    }
+
+    public List<Vehicle> getVehiclesByType(String type) {
+        return repository.findAll().stream()
+            .filter(vehicle -> vehicle.getType().equalsIgnoreCase(type))
+            .collect(Collectors.toList());
+    }
+
+    public List<Vehicle> getVehiclesByBrand(String brand) {
+        return repository.findAll().stream()
+            .filter(vehicle -> vehicle.getName().toLowerCase().contains(brand.toLowerCase()))
+            .collect(Collectors.toList());
+    }
+
+    public List<Vehicle> getVehiclesByPriceRange(double minPrice, double maxPrice) {
+        return repository.findAll().stream()
+            .filter(vehicle -> vehicle.getRentalPrice() >= minPrice && vehicle.getRentalPrice() <= maxPrice)
+            .collect(Collectors.toList());
     }
 
 }
