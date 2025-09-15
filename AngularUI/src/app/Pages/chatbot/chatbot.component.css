@@ -5,6 +5,11 @@
   bottom: 20px;
   z-index: 1000;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white !important;
+}
+
+.chatbot-container * {
+  color: white !important;
 }
 
 /* Toggle Button */
@@ -58,7 +63,7 @@
 .chatbot-panel {
   width: 420px;
   height: 650px;
-  background: #ffffff;
+  background: #1e293b;
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
   display: flex;
@@ -66,6 +71,11 @@
   margin-top: 16px;
   overflow: hidden;
   animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: white !important;
+}
+
+.chatbot-panel * {
+  color: white !important;
 }
 
 @keyframes slideIn {
@@ -166,8 +176,9 @@
   flex: 1;
   padding: 20px;
   overflow-y: auto;
-  background: #f8fafc;
+  background: #0f172a;
   scroll-behavior: smooth;
+  color: white;
 }
 
 .messages::-webkit-scrollbar {
@@ -241,34 +252,54 @@
 
 .user-bubble {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  color: white !important;
   border-bottom-right-radius: 6px;
 }
 
+.user-bubble * {
+  color: white !important;
+}
+
 .assistant-bubble {
-  background: white;
-  color: #1e293b;
-  border: 1px solid #e2e8f0;
+  background: #334155;
+  color: white !important;
+  border: 1px solid #475569;
   border-bottom-left-radius: 6px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
+.assistant-bubble * {
+  color: white !important;
+}
+
 .message-bubble p {
   margin: 0;
+  color: white !important;
 }
 
 .message-bubble strong {
   font-weight: 600;
+  color: white !important;
 }
 
 .message-bubble em {
   font-style: italic;
+  color: white !important;
+}
+
+.message-bubble {
+  color: white !important;
+}
+
+.message-bubble * {
+  color: white !important;
 }
 
 /* Typing Indicator */
 .typing-bubble {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #334155;
+  border: 1px solid #475569;
+  color: white;
 }
 
 .typing-indicator {
@@ -302,15 +333,16 @@
 /* Smart Suggestions */
 .smart-suggestions {
   padding: 16px 20px;
-  background: white;
-  border-top: 1px solid #e2e8f0;
+  background: #1e293b;
+  border-top: 1px solid #475569;
+  color: white;
 }
 
 .suggestions-header h4 {
   margin: 0 0 12px 0;
   font-size: 14px;
   font-weight: 600;
-  color: #475569;
+  color: white;
 }
 
 .suggestion-chips {
@@ -320,38 +352,39 @@
 }
 
 .suggestion-chip {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #334155;
+  border: 1px solid #475569;
   border-radius: 20px;
   padding: 8px 16px;
   font-size: 12px;
   font-weight: 500;
-  color: #475569;
+  color: white;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .suggestion-chip:hover {
-  background: #e2e8f0;
-  border-color: #cbd5e1;
+  background: #475569;
+  border-color: #64748b;
   transform: translateY(-1px);
 }
 
 /* Quick Actions */
 .quick-actions {
   padding: 16px 20px;
-  background: white;
-  border-top: 1px solid #e2e8f0;
+  background: #1e293b;
+  border-top: 1px solid #475569;
   max-height: 200px;
   overflow-y: auto;
+  color: white;
 }
 
 .actions-header h4 {
   margin: 0 0 16px 0;
   font-size: 14px;
   font-weight: 600;
-  color: #475569;
+  color: white;
 }
 
 .action-category {
@@ -362,7 +395,7 @@
   margin: 0 0 8px 0;
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: white;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -374,13 +407,13 @@
 }
 
 .action-btn {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #334155;
+  border: 1px solid #475569;
   border-radius: 12px;
   padding: 10px 12px;
   font-size: 12px;
   font-weight: 500;
-  color: #475569;
+  color: white;
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: left;
@@ -388,8 +421,8 @@
 }
 
 .action-btn:hover:not(:disabled) {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: #475569;
+  border-color: #64748b;
   transform: translateY(-1px);
 }
 
@@ -418,8 +451,9 @@
 /* Input Area */
 .input-area {
   padding: 16px 20px;
-  background: white;
-  border-top: 1px solid #e2e8f0;
+  background: #1e293b;
+  border-top: 1px solid #475569;
+  color: white;
 }
 
 .input-container {
@@ -430,7 +464,7 @@
 
 .message-input {
   flex: 1;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #475569;
   border-radius: 20px;
   padding: 12px 16px;
   font-size: 14px;
@@ -440,6 +474,12 @@
   transition: all 0.2s ease;
   max-height: 100px;
   min-height: 44px;
+  background: #334155;
+  color: white !important;
+}
+
+.message-input::placeholder {
+  color: #cbd5e1 !important;
 }
 
 .message-input:focus {
@@ -448,7 +488,7 @@
 }
 
 .message-input:disabled {
-  background: #f8fafc;
+  background: #475569;
   cursor: not-allowed;
 }
 
