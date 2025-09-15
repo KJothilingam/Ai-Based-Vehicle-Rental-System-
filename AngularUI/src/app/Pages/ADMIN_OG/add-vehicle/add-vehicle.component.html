@@ -1,0 +1,116 @@
+<app-nav-bar></app-nav-bar>
+<section class="all">
+  <div class="container mt-4">
+    <div class="card shadow-lg p-4">
+      <h2 class="text-center text-primary mb-3">Add New Vehicle</h2>
+      
+      <form [formGroup]="vehicleForm" (ngSubmit)="onSubmit()">
+        
+        <div class="row">
+          <!-- Vehicle Name -->
+    <div class="col-md-6">
+      <label class="form-label">Vehicle Brand:</label>
+      <select class="form-select" formControlName="name">
+        <option value="" disabled selected>Select a brand</option>
+        <option value="Toyota">Toyota</option>
+        <option value="Honda">Honda</option>
+        <option value="Ford">Ford</option>
+        <option value="BMW">BMW</option>
+        <option value="Mercedes-Benz">Mercedes-Benz</option>
+        <option value="Hyundai">Hyundai</option>
+        <option value="Audi">Audi</option>
+        <option value="Volkswagen">Volkswagen</option>
+        <option value="Tesla">Tesla</option>
+        <option value="Nissan">Nissan</option>
+      </select>
+      <small class="text-danger" *ngIf="vehicleForm.get('name')?.invalid && vehicleForm.get('name')?.touched">
+        Vehicle brand is required!
+      </small>
+    </div>
+
+  
+          <!-- Number Plate -->
+          <div class="col-md-6">
+            <label class="form-label">Number Plate:</label>
+            <input type="text" class="form-control" formControlName="numberPlate" placeholder="TN04GH3456">
+          </div>
+        </div>
+  
+        <div class="row mt-3">
+          <!-- Vehicle Type -->
+          <div class="col-md-6">
+            <label class="form-label">Vehicle Type:</label>
+            <select class="form-select" formControlName="type">
+              <option value="CAR">Car</option>
+              <option value="BIKE">Bike</option>
+            </select>
+          </div>
+  
+          <!-- Available Count -->
+          <!-- <div class="col-md-6">
+            <label class="form-label">Available Count:</label>
+            <input type="number" class="form-control" formControlName="availableCount">
+          </div> -->
+          <!-- Available -->
+          <div class="col-md-6">
+            <label class="form-label">Available:</label>
+            <select class="form-select" formControlName="available">
+              <option [value]="true">Yes</option>
+              <option [value]="false">No</option>
+            </select>
+          </div>
+        </div>
+
+  
+        <div class="row mt-3">
+          <!-- Rental Price -->
+          <div class="col-md-6">
+            <label class="form-label">Rental Price (₹):</label>
+            <input type="number" class="form-control" formControlName="rentalPrice">
+          </div>
+  
+          <!-- Total KMs Driven -->
+          <div class="col-md-6">
+            <label class="form-label">Total KMs Driven:</label>
+            <input type="number" class="form-control" formControlName="totalKmsDriven">
+          </div>
+        </div>
+  
+        <div class="row mt-3">
+          <!-- Needs Service -->
+          <div class="col-md-6">
+            <label class="form-label">Needs Service:</label>
+            <select class="form-select" formControlName="needsService">
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+  
+          <!-- Last Service At -->
+          <div class="col-md-6">
+            <label class="form-label">Last Service At (KM):</label>
+            <input type="number" class="form-control" formControlName="lastServiceAt">
+          </div>
+        </div>
+  
+        <!-- Image Upload -->
+        <div class="row mt-3">
+          <div class="col-md-12">
+            <label class="form-label">Upload Image:</label>
+            <input type="file" class="form-control" (change)="onFileSelected($event)">
+            <img *ngIf="imagePreview" [src]="imagePreview" class="img-thumbnail mt-2" width="150">
+          </div>
+        </div>
+  
+        <!-- Submit Button -->
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-primary px-4" [disabled]="vehicleForm.invalid" >
+            <i class="fas fa-save"></i> Add Vehicle
+          </button>
+        </div>
+  
+      </form>
+    </div>
+  </div>
+  
+    </section>

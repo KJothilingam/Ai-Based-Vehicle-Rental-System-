@@ -1,0 +1,154 @@
+<div class="chatbot-container" [class.open]="isOpen()">
+  <!-- Chat Toggle Button -->
+  <button class="chatbot-toggle" (click)="toggle()" [class.active]="isOpen()">
+    <div class="toggle-content">
+      <svg *ngIf="!isOpen()" class="chat-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+      </svg>
+      <span *ngIf="!isOpen()" class="toggle-text">AI Assistant</span>
+    </div>
+  </button>
+
+  <!-- Chat Panel -->
+  <div class="chatbot-panel" *ngIf="isOpen()">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="header-content">
+        <div class="ai-avatar">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h3>Advanced AI Assistant</h3>
+          <p>Your Smart Companion</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="voice-btn" (click)="startVoiceInput()" [class.listening]="isListening()" title="Voice input">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+            <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+          </svg>
+        </button>
+        <button class="close-btn" (click)="toggle()" title="Close chat">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages Container -->
+    <div class="messages" #messagesContainer>
+      <div *ngFor="let message of messages(); let i = index" 
+           class="message" 
+           [class.user-message]="message.role === 'user'"
+           [class.assistant-message]="message.role === 'assistant'">
+        
+        <!-- User Message -->
+        <div *ngIf="message.role === 'user'" class="message-content user-content">
+          <div class="message-bubble user-bubble">
+            <p [innerHTML]="formatMessage(message.content)"></p>
+          </div>
+          <div class="message-avatar user-avatar">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Assistant Message -->
+        <div *ngIf="message.role === 'assistant'" class="message-content assistant-content">
+          <div class="message-avatar assistant-avatar">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+          <div class="message-bubble assistant-bubble">
+            <p [innerHTML]="formatMessage(message.content)"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div *ngIf="isLoading()" class="message assistant-content">
+        <div class="message-avatar assistant-avatar">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+        </div>
+        <div class="message-bubble assistant-bubble typing-bubble">
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simple Quick Actions -->
+    <div class="quick-actions" *ngIf="messages().length <= 1">
+      <div class="actions-header">
+        <h4>🚀 Quick Actions</h4>
+      </div>
+      
+      <div class="action-buttons">
+        <button class="action-btn rental-btn" (click)="handleQuickAction('browse_vehicles', '/vehiclelist')" [disabled]="isLoading()">
+          🚗 Browse Vehicles
+        </button>
+        <button class="action-btn rental-btn" (click)="handleQuickAction('view_cart', '/cart')" [disabled]="isLoading()">
+          🛒 My Cart
+        </button>
+        <button class="action-btn rental-btn" (click)="handleQuickAction('view_orders', '/orders')" [disabled]="isLoading()">
+          📋 My Orders
+        </button>
+        <button class="action-btn rental-btn" (click)="handleQuickAction('view_history', '/history')" [disabled]="isLoading()">
+          📚 Rental History
+        </button>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-container">
+        <textarea 
+          #messageInput
+          [ngModel]="inputText()" 
+          (ngModelChange)="inputText.set($event)"
+          (keypress)="onKeyPress($event)"
+          (focus)="onInputFocus()"
+          (blur)="onInputBlur()"
+          placeholder="Ask me anything or use voice input..."
+          rows="1"
+          class="message-input"
+          [disabled]="isLoading()">
+        </textarea>
+        <div class="input-actions">
+          <button 
+            class="voice-input-btn" 
+            (click)="startVoiceInput()" 
+            [class.listening]="isListening()"
+            [disabled]="isLoading()"
+            title="Voice input">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+              <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+            </svg>
+          </button>
+          <button 
+            class="send-btn" 
+            (click)="send()" 
+            [disabled]="isLoading() || !inputText().trim()">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

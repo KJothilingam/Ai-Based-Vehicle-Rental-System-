@@ -1,0 +1,14 @@
+<div class="toast" [ngClass]="'toast-' + toast.type">
+  <div class="toast-content">
+    <div class="toast-icon">
+      {{ getIcon() }}
+    </div>
+    <div class="toast-body">
+      <div class="toast-title">{{ toast.title }}</div>
+      <div class="toast-message">{{ toast.message }}</div>
+    </div>
+  </div>
+  <div class="toast-progress" *ngIf="toast.showProgress">
+    <div class="toast-progress-bar" [style.width.%]="progress"></div>
+  </div>
+</div>

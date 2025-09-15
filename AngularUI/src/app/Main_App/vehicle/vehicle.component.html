@@ -1,0 +1,24 @@
+
+
+<!-- <img src="Imgs/" class="hero-image"/> -->
+<section class="all">
+  <h2>Ride Your Way – Rent with Ease!</h2>
+  <div class="vehicle-container">
+    <div class="vehicle-card" *ngFor="let vehicle of vehicles">
+      <!-- <img [src]="'/' + vehicle.imageUrl" alt="{{ vehicle.name }}" class="vehicle-image"/> -->
+
+      <img [src]="vehicle.imageUrl" alt="{{ vehicle.name }}" class="vehicle-image"/>
+      <div class="vehicle-details">
+        <h3>{{ vehicle.name }}</h3>
+        <p><strong>Number Plate:</strong> {{ vehicle.numberPlate }}</p>
+        <p><strong>Vehicle ID:</strong> {{ vehicle.id }}</p>
+        <p><strong>Total KMs Driven:</strong> {{ vehicle.totalKmsDriven }}</p>
+        <p><strong>Type:</strong> {{ vehicle.type }}</p>
+        <button class="price-tag">{{ vehicle.rentalPrice | currency:'INR' }}/Day</button>
+      </div>
+    </div>
+  </div>
+  
+    </section>
+
+    

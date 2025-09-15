@@ -1,0 +1,82 @@
+<header class="header">
+  <div class="header-container">
+    <!-- Logo -->
+    <a routerLink="/home" class="logo">
+      🚗 Elite Ride
+    </a>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu" [class.active]="isMobileMenuOpen">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            🏠 Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/vehicle" routerLinkActive="active">
+            🚗 Vehicles
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/gallery" routerLinkActive="active">
+            🖼️ Gallery
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">
+            ℹ️ About
+          </a>
+        </li>
+        
+        <!-- Show these only if authenticated -->
+        <li class="nav-item" *ngIf="isAuthenticated">
+          <a class="nav-link" routerLink="/cart" routerLinkActive="active">
+            🛒 Cart
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isAuthenticated">
+          <a class="nav-link" routerLink="/orders" routerLinkActive="active">
+            📋 Orders
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isAuthenticated">
+          <a class="nav-link" routerLink="/profile" routerLinkActive="active">
+            👤 Profile
+          </a>
+        </li>
+        
+        <!-- User info and logout -->
+        <li class="nav-item" *ngIf="isAuthenticated">
+          <div class="user-info">
+            <span class="username">👋 {{ username }}</span>
+            <span class="user-role">({{ userRole }})</span>
+          </div>
+        </li>
+        <li class="nav-item" *ngIf="isAuthenticated">
+          <button class="btn-logout" (click)="logout()">
+            🚪 Logout
+          </button>
+        </li>
+        
+        <!-- Show login link if not authenticated -->
+        <li class="nav-item" *ngIf="!isAuthenticated">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">
+            🔐 Login
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" (click)="toggleMobileMenu()" [attr.aria-expanded]="isMobileMenuOpen">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+  
+
+
+  
